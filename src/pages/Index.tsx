@@ -16,13 +16,13 @@ const steps = [
   { n: "1", title: "Describe your ideal customer", text: "Tell Revora who you want to reach: industry, location, company size and the problem you solve." },
   { n: "2", title: "Revora finds and researches", text: "It searches authorised data sources and writes a short, sourced summary of what each company does." },
   { n: "3", title: "Review scored prospects", text: "Every lead gets a fit score with the reasons behind it, so you can decide quickly who deserves your time." },
-  { n: "4", title: "Approve and send", text: "Edit the personalised draft, approve it, and send from your own email. Revora tracks replies and follow-ups." },
+  { n: "4", title: "Approve and send", text: "Edit, approve and export a draft. Inbox sending, reply tracking and follow-ups are planned." },
 ];
 
 const features = [
-  { icon: FileSearch, title: "Company research with sources", text: "Plain-English summaries of what a company does, who it serves and why it may need you, with the source shown." },
+  { icon: FileSearch, title: "Company research with sources", text: "Inspect sample company summaries or bring your own sourced details. Automated website research is planned." },
   { icon: Gauge, title: "Explainable lead scoring", text: "See exactly why a prospect scored 87 and not 62: industry, size, location, evidence of need and data quality." },
-  { icon: Mail, title: "Personalised drafts", text: "Emails that reference real facts about the prospect. Revora never invents details to sound clever." },
+  { icon: Mail, title: "Personalised drafts", text: "Rule-based drafts use the prospect details you supply; AI writing is planned." },
   { icon: Workflow, title: "Follow-up sequences", text: "Plan follow-ups once and let Revora prepare them on schedule, for you to approve." },
   { icon: Target, title: "Simple built-in CRM", text: "Track every prospect from new to won in one pipeline, with notes, reminders and activity history." },
   { icon: LineChart, title: "Honest analytics", text: "Measured results are labelled separately from estimates, so you always know what is real." },
@@ -85,8 +85,8 @@ const roadmap = [
 ];
 
 const principles = [
-  { icon: UserCheck, title: "You approve every send", text: "Nothing is emailed without your say-so." },
-  { icon: Link2, title: "Sources and confidence shown", text: "Important facts show where they came from and how sure we are." },
+  { icon: UserCheck, title: "You approve every send", text: "Review and approve every draft before exporting it. No email is sent from the demo." },
+  { icon: Link2, title: "Sources and confidence shown", text: "The workspace distinguishes fictional samples from imported details. Automated source verification is planned." },
   { icon: Ban, title: "No scraping or guessing", text: "No LinkedIn scraping. Guessed emails are never shown as verified." },
   { icon: ShieldCheck, title: "Opt-outs respected", text: "Unsubscribes and suppression lists are built in from day one." },
   { icon: Lock, title: "Your workspace is yours", text: "Each customer's data is designed to be kept separate from every other customer's." },
@@ -124,7 +124,7 @@ const Index = () => (
         </h1>
 
         <p className="animate-fade-up delay-200 mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          Revora finds companies that fit your ideal customer, researches each one, and drafts personalised emails.
+          Revora helps you qualify prospects, review company details and prepare personalised outreach. Try sample data or import your own leads.
           You review and approve every message.
         </p>
 

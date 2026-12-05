@@ -55,3 +55,7 @@ For local testing copy `.env.example` to `.env`.
 ## Demo improvements
 
 The workspace includes summary metrics, prospect search, score filters, and CSV export of fictional sample prospects. Run `npm test` for engine checks. Deployment is manual from Actions so the repository owner controls publishing.
+
+## Stakeholder demo
+
+Open /app and load the presentation scenario. The workspace supports saved ICP and rescoring, CSV import of your own leads, source labeling, shortlists, score filters, batch drafting, status filters, approval and approved-draft CSV export. All data and processing remain browser-local. No live discovery, AI, sending or verified contact enrichment. An unconfigured early-access form downloads a request rather than falsely recording a signup.

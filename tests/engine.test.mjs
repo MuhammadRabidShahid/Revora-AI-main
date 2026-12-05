@@ -27,3 +27,10 @@ test("draft contains sender and opt-out", () => {
  assert.match(draft.body, /Demo/);
  assert.match(draft.body, /unsubscribe/);
 });
+
+const csvSource = readFileSync(new URL("../src/demo/csv.ts", import.meta.url), "utf8");
+const csvJs = ts.transpileModule(csvSource,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
+const csv = await import("data:text/javascript;base64," + Buffer.from(csvJs).toString("base64"));
+test("CSV import supports quotes and validates rows",()=>{const x=csv.importCompanies(csv.CSV_TEMPLATE.replace("Northwind Labs",'"Northwind, Labs"'));assert.equal(x.companies.length,1);assert.equal(x.companies[0].name,"Northwind, Labs");assert.equal(x.companies[0].source,"sample");assert.equal(csv.importCompanies(csv.CSV_TEMPLATE.replace(",42,",",-2,")).errors.length,1);});
+test("CSV exports neutralize spreadsheet formulas",()=>{assert.equal(csv.toCsv([["=1+1"]]),"\"'=1+1\"");});
+test("CSV detects malformed quoting",()=>assert.throws(()=>csv.parseRows('"unclosed')));
