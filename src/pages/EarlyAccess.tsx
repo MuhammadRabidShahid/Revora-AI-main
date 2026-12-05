@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { plans } from "@/data/plans";
+import { downloadText } from "@/demo/csv";
 
 // Set ONE of these at build time (see README):
 //   VITE_WAITLIST_ENDPOINT  e.g. a Formspree URL, submissions are posted as JSON
@@ -55,8 +56,9 @@ const EarlyAccess = () => {
       return;
     }
 
+    downloadText("revora-early-access-request.txt", `Revora early-access request (not submitted)\nName: ${data.name}\nEmail: ${data.email}\nCompany: ${data.company || "-"}\nPlan: ${data.plan}\nNotes: ${data.notes || "-"}`);
     setStatus("error");
-    setMessage("Early-access signup is not connected yet, so nothing was sent. Please check back soon.");
+    setMessage("Your request was downloaded to your device. No signup service is configured, so nothing was sent or registered.");
   };
 
   return (
@@ -68,8 +70,7 @@ const EarlyAccess = () => {
             Get <span className="text-gradient">early access</span> to Revora
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            Revora is being built right now. Join the list and we will email you when your spot opens. Your 14-day free
-            trial starts then.
+            Revora is being built right now. Explore early-access plans. If signup is configured, join the list; otherwise download your request to share manually.
           </p>
           <ul className="mt-8 space-y-3 text-sm">
             {[
@@ -145,10 +146,10 @@ const EarlyAccess = () => {
               )}
 
               <Button type="submit" variant="hero" className="h-12 w-full text-base" disabled={status === "sending"}>
-                {status === "sending" ? (<><Loader2 className="h-4 w-4 animate-spin" /> Sending...</>) : "Join early access"}
+                {status === "sending" ? (<><Loader2 className="h-4 w-4 animate-spin" /> Sending...</>) : ENDPOINT || CONTACT_EMAIL ? "Join early access" : "Download access request"}
               </Button>
               <p className="text-center text-xs text-muted-foreground">
-                We will only use your details to contact you about Revora early access.
+                {ENDPOINT || CONTACT_EMAIL ? "We will only use your details to contact you about Revora early access." : "Demo mode: your details are downloaded locally, not submitted."}
               </p>
             </form>
           )}

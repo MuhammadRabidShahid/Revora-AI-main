@@ -25,6 +25,7 @@ export type Company = {
   contactRole: string;
   email: string;
   about: string;
+  source?: "sample" | "imported";
 };
 
 export type Reason = { text: string; points: number };
@@ -95,6 +96,7 @@ export function findCompanies(icp: ICP, count = 12): Company[] {
     const slug = name.toLowerCase().replace(/[^a-z]+/g, "");
     out.push({
       id: slug,
+      source: "sample",
       name,
       domain: `${slug}.example`,
       industry,
@@ -113,14 +115,14 @@ export function findCompanies(icp: ICP, count = 12): Company[] {
 // Transparent scoring: every point has a plain-English reason the user can read.
 export function scoreCompany(c: Company, icp: ICP): Scored {
   const reasons: Reason[] = [];
-  if (c.industry === icp.industry) reasons.push({ text: `Works in ${c.industry}, your target industry`, points: 30 });
+  if (c.industry.trim().toLowerCase() === icp.industry.trim().toLowerCase()) reasons.push({ text: `Works in ${c.industry}, your target industry`, points: 30 });
   else reasons.push({ text: `Industry is ${c.industry}, not your target (${icp.industry})`, points: 0 });
-  if (c.country === icp.country) reasons.push({ text: `Based in ${c.country}, your target market`, points: 20 });
+  if (c.country.trim().toLowerCase() === icp.country.trim().toLowerCase()) reasons.push({ text: `Based in ${c.country}, your target market`, points: 20 });
   else reasons.push({ text: `Based in ${c.country}, outside your target market`, points: 0 });
   if (c.employees >= icp.minSize && c.employees <= icp.maxSize)
     reasons.push({ text: `${c.employees} employees fits your ${icp.minSize}–${icp.maxSize} range`, points: 20 });
   else reasons.push({ text: `${c.employees} employees is outside your ${icp.minSize}–${icp.maxSize} range`, points: 0 });
-  const matched = c.signals.filter((s) => icp.signals.includes(s));
+  const matched = [...new Set(c.signals)].filter((s) => icp.signals.includes(s));
   const selected = [...new Set(icp.signals)];
   matched.forEach((s, i) => reasons.push({ text: `Signal: ${s.toLowerCase()}`, points: Math.floor(30 / Math.max(1, selected.length)) + (i < 30 % Math.max(1, selected.length) ? 1 : 0) }));
   if (!selected.length) reasons.push({ text: "No buying signals required", points: 30 });
@@ -137,7 +139,7 @@ export function scoreLabel(score: number) {
 
 // Template draft. In the real product this becomes an AI call that reads the company's website.
 export function draftEmail(c: Scored, icp: ICP): Pick<Draft, "subject" | "body"> {
-  const hook = c.signals.includes("Hiring sales staff")
+  const hook = c.source === "imported" ? `I came across ${c.name} while researching ${c.industry.toLowerCase()} businesses in ${c.country}.` : c.signals.includes("Hiring sales staff")
     ? `I noticed ${c.name} is hiring for sales, which usually means pipeline is a priority right now.`
     : c.signals.includes("Recently raised funding")
       ? `Congratulations on the recent funding round at ${c.name}.`
@@ -153,7 +155,7 @@ export function draftEmail(c: Scored, icp: ICP): Pick<Draft, "subject" | "body">
 
 ${hook}
 
-We ${offer.replace(/^we\s+/i, "")}. For a ${c.employees}-person team, that could save hours each week.
+We ${offer.replace(/^we\s+/i, "")}. I thought this might be relevant to your team.
 
 Would a 15-minute call next week be useful? If not, no problem at all.
 
@@ -161,7 +163,7 @@ Best,
 ${icp.senderName || "Your name"}
 
 ---
-Don't want emails like this? Reply "unsubscribe" and you won't hear from us again.`,
+Don't want emails like this? Reply "unsubscribe" if you would prefer not to receive further outreach.`,
   };
 }
 
@@ -173,8 +175,9 @@ export type DemoState = {
   drafts: Draft[];
   suppressed: string[]; // emails or domains
   usage: { prospects: number; drafts: number };
+  shortlisted?: string[];
 };
-export const emptyState: DemoState = { icp: null, companies: [], drafts: [], suppressed: [], usage: { prospects: 0, drafts: 0 } };
+export const emptyState: DemoState = { icp: null, companies: [], drafts: [], suppressed: [], shortlisted: [], usage: { prospects: 0, drafts: 0 } };
 
 export function loadState(): DemoState {
   try {

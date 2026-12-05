@@ -15,7 +15,7 @@ const phases: { title: string; goal: string; items: Item[] }[] = [
     items: [
       { name: "Marketing site, pricing, early-access page", status: "done", detail: "Live on GitHub Pages." },
       { name: "Ideal customer profile form", status: "demo", detail: "Works. Saved in the browser only." },
-      { name: "Prospect search", status: "demo", detail: "Returns fictional sample companies, not real ones." },
+      { name: "Prospect search", status: "demo", detail: "Explore fictional sample companies or qualify your own imported lead list." },
       { name: "Lead scoring with plain-English reasons", status: "demo", detail: "Transparent rule-based score. The AI research step comes later." },
       { name: "Email drafts with human approval", status: "demo", detail: "Template drafts you can edit, approve or reject." },
       { name: "Do-not-contact (suppression) list", status: "demo", detail: "Blocks drafts for listed emails and domains." },
@@ -30,7 +30,7 @@ const phases: { title: string; goal: string; items: Item[] }[] = [
       { name: "AI research and writing", status: "todo", detail: "Read each company's website and write the score reasons and email. Keys stay on the server.", tool: "Gemini / Claude / OpenAI API", cost: "Usage-based, roughly cents per prospect" },
       { name: "Real company and contact data", status: "todo", detail: "Find real businesses and verified work emails.", tool: "Apollo or similar data provider", cost: "Paid plan needed for API access" },
       { name: "Website reader", status: "todo", detail: "Fetch public company pages for the AI to read.", tool: "Server function + fetch / scraping API", cost: "Free to low" },
-      { name: "CSV import of your own lead list", status: "todo", detail: "Bring existing leads in." },
+      { name: "CSV import of your own lead list", status: "demo", detail: "Import, validate, score and export your own leads locally." },
     ],
   },
   {
@@ -51,7 +51,7 @@ const phases: { title: string; goal: string; items: Item[] }[] = [
       { name: "Follow-up sequences", status: "todo", detail: "Scheduled follow-ups, still approved by a human." },
       { name: "Analytics", status: "todo", detail: "Opens, replies and meetings per campaign." },
       { name: "Teams and roles", status: "todo", detail: "3–10 users per workspace." },
-      { name: "AI assistant, CSV export, more integrations (CRMs)", status: "todo", detail: "Scale plan extras, added one API at a time." },
+      { name: "AI assistant and more integrations (CRMs)", status: "todo", detail: "Scale plan extras, added one API at a time." },
     ],
   },
 ];
