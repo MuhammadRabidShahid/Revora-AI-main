@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://farru11.github.io/Revora-AI/sitemap.xml
