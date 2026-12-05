@@ -62,4 +62,4 @@ Open /app and load the presentation scenario. The workspace supports saved ICP a
 
 ## Brand theme
 
-Indigo and electric blue with cool white and deep navy surfaces. Shared CSS tokens control light and dark mode; green, amber and red retain semantic meanings for status.
+Sand & Espresso: warm sand, ivory, espresso brown and caramel accents, with a dark coffee theme. Shared CSS tokens control light and dark mode; green, amber and red retain semantic meanings for status.

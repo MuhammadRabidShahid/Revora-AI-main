@@ -110,8 +110,8 @@ const Index = () => (
 
     {/* Hero */}
     <section className="relative overflow-hidden bg-hero">
-      <div className="blob -left-24 top-0 h-[26rem] w-[26rem] bg-[#DDD9FF] dark:bg-[#8174F8]/20" aria-hidden="true" />
-      <div className="blob -right-24 top-40 h-[28rem] w-[28rem] bg-[#D9E8FF] dark:bg-[#4C92FF]/10" style={{ animationDelay: "-3s" }} aria-hidden="true" />
+      <div className="blob -left-24 top-0 h-[26rem] w-[26rem] bg-[#E6D8C8] dark:bg-[#B48B6A]/20" aria-hidden="true" />
+      <div className="blob -right-24 top-40 h-[28rem] w-[28rem] bg-[#F0DEC9] dark:bg-[#A87955]/10" style={{ animationDelay: "-3s" }} aria-hidden="true" />
       <div className="container relative pb-16 pt-16 text-center md:pb-24 md:pt-24">
         <span className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-sm font-medium text-primary">
           <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" /> Interactive MVP · No signup required
