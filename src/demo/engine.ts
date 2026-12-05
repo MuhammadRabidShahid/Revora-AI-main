@@ -121,7 +121,9 @@ export function scoreCompany(c: Company, icp: ICP): Scored {
     reasons.push({ text: `${c.employees} employees fits your ${icp.minSize}–${icp.maxSize} range`, points: 20 });
   else reasons.push({ text: `${c.employees} employees is outside your ${icp.minSize}–${icp.maxSize} range`, points: 0 });
   const matched = c.signals.filter((s) => icp.signals.includes(s));
-  matched.forEach((s) => reasons.push({ text: `Signal: ${s.toLowerCase()}`, points: Math.round(30 / Math.max(1, icp.signals.length)) }));
+  const selected = [...new Set(icp.signals)];
+  matched.forEach((s, i) => reasons.push({ text: `Signal: ${s.toLowerCase()}`, points: Math.floor(30 / Math.max(1, selected.length)) + (i < 30 % Math.max(1, selected.length) ? 1 : 0) }));
+  if (!selected.length) reasons.push({ text: "No buying signals required", points: 30 });
   if (icp.signals.length && !matched.length) reasons.push({ text: "None of your buying signals were found", points: 0 });
   const score = Math.min(100, reasons.reduce((a, b) => a + b.points, 0));
   return { ...c, score, reasons };
@@ -177,7 +179,10 @@ export const emptyState: DemoState = { icp: null, companies: [], drafts: [], sup
 export function loadState(): DemoState {
   try {
     const raw = localStorage.getItem(KEY);
-    return raw ? { ...emptyState, ...JSON.parse(raw) } : emptyState;
+    if (!raw) return emptyState;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !Array.isArray(parsed.companies) || !Array.isArray(parsed.drafts) || !Array.isArray(parsed.suppressed) || !parsed.usage || !Number.isFinite(parsed.usage.prospects) || !Number.isFinite(parsed.usage.drafts)) return emptyState;
+    return { ...emptyState, ...parsed };
   } catch {
     return emptyState;
   }

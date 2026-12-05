@@ -50,4 +50,8 @@ For local testing copy `.env.example` to `.env`.
 ## Deploy to GitHub Pages
 
 1. **Settings > Pages > Source: GitHub Actions.**
-2. Push to `main`. `.github/workflows/deploy.yml` builds with the right base path and publishes the site.
+2. Open **Actions > Deploy to GitHub Pages > Run workflow** on `main`. `.github/workflows/deploy.yml` builds with the right base path and publishes the site.
+
+## Demo improvements
+
+The workspace includes summary metrics, prospect search, score filters, and CSV export of fictional sample prospects. Run `npm test` for engine checks. Deployment is manual from Actions so the repository owner controls publishing.
