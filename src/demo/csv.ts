@@ -38,7 +38,7 @@ export function importCompanies(input: string): { companies: Company[]; errors: 
     const id = "import:" + email;
     if (row.length !== header.length || required.some(k => !get(k)) || !/^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/.test(domain) || !/^[^\s@]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/.test(email) || !Number.isSafeInteger(employees) || employees < 1 || seen.has(id)) { errors.push("Row " + (i+2) + ": missing, invalid or duplicate data."); return; }
     seen.add(id);
-    companies.push({ id, name, domain, email, employees, industry: get("industry"), country: get("country"), contactName: get("contact"), contactRole: get("role"), signals: get("signals").split(";").map(x => x.trim()).filter(Boolean), about: get("about"), source: domain.endsWith(".example") ? "sample" : "imported" });
+    companies.push({ id, name, domain, email, employees, industry: get("industry"), country: get("country"), contactName: get("contact"), contactRole: get("role"), signals: get("signals").split(";").map(x => x.trim()).filter(Boolean), about: get("about"), source: domain.endsWith(".example") && email.endsWith(".example") ? "sample" : "imported" });
   });
   return {companies, errors};
 }

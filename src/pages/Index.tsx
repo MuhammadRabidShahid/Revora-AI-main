@@ -16,7 +16,7 @@ const steps = [
   { n: "1", title: "Describe your ideal customer", text: "Tell Revora who you want to reach: industry, location, company size and the problem you solve." },
   { n: "2", title: "Revora finds and researches", text: "It searches authorised data sources and writes a short, sourced summary of what each company does." },
   { n: "3", title: "Review scored prospects", text: "Every lead gets a fit score with the reasons behind it, so you can decide quickly who deserves your time." },
-  { n: "4", title: "Approve and send", text: "Edit, approve and export a draft. Inbox sending, reply tracking and follow-ups are planned." },
+  { n: "4", title: "Review and export", text: "Edit, approve and export a draft. Inbox sending, reply tracking and follow-ups are planned." },
 ];
 
 const features = [
@@ -97,7 +97,7 @@ const Index = () => (
   <main>
     <SEO
       title="Revora | AI prospecting and personalised outreach for B2B teams"
-      description="Revora finds companies that fit your ideal customer, researches them, scores them and drafts personalised emails. You approve every message. Plans from $15 a month."
+      description="Explore Revora’s interactive prospect qualification and outreach workspace. Score sample or imported leads, shortlist and approve drafts."
       jsonLd={{
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
@@ -114,7 +114,7 @@ const Index = () => (
       <div className="blob -right-24 top-40 h-[28rem] w-[28rem] bg-[#E8EFF4] dark:bg-[#8FB8C8]/10" style={{ animationDelay: "-3s" }} aria-hidden="true" />
       <div className="container relative pb-16 pt-16 text-center md:pb-24 md:pt-24">
         <span className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-sm font-medium text-primary">
-          <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" /> Early access is open
+          <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" /> Interactive MVP · No signup required
         </span>
 
         <h1 className="animate-fade-up delay-100 mx-auto mt-6 max-w-4xl text-4xl sm:text-6xl lg:text-7xl">
@@ -130,15 +130,15 @@ const Index = () => (
 
         <div className="animate-fade-up delay-300 mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Button asChild variant="hero" className="h-12 px-8 text-base">
-            <Link to="/early-access">
-              Join early access <ArrowRight className="ml-1 h-4 w-4" />
+            <Link to="/app">
+              Launch workspace <ArrowRight className="ml-1 h-4 w-4" />
             </Link>
           </Button>
           <Button asChild variant="outline" className="h-12 px-8 text-base">
-            <Link to="/app">Try the live demo</Link>
+            <Link to="/early-access">Request early access</Link>
           </Button>
         </div>
-        <p className="mt-4 text-sm text-muted-foreground">Plans from $15 a month. 14-day free trial when we open.</p>
+        <p className="mt-4 text-sm text-muted-foreground">No setup required for the demo. Planned subscriptions start at $15/month.</p>
 
         <div className="mt-14 md:mt-20">
           <ProductPreview />

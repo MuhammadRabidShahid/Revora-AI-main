@@ -115,9 +115,9 @@ export function findCompanies(icp: ICP, count = 12): Company[] {
 // Transparent scoring: every point has a plain-English reason the user can read.
 export function scoreCompany(c: Company, icp: ICP): Scored {
   const reasons: Reason[] = [];
-  if (c.industry === icp.industry) reasons.push({ text: `Works in ${c.industry}, your target industry`, points: 30 });
+  if (c.industry.trim().toLowerCase() === icp.industry.trim().toLowerCase()) reasons.push({ text: `Works in ${c.industry}, your target industry`, points: 30 });
   else reasons.push({ text: `Industry is ${c.industry}, not your target (${icp.industry})`, points: 0 });
-  if (c.country === icp.country) reasons.push({ text: `Based in ${c.country}, your target market`, points: 20 });
+  if (c.country.trim().toLowerCase() === icp.country.trim().toLowerCase()) reasons.push({ text: `Based in ${c.country}, your target market`, points: 20 });
   else reasons.push({ text: `Based in ${c.country}, outside your target market`, points: 0 });
   if (c.employees >= icp.minSize && c.employees <= icp.maxSize)
     reasons.push({ text: `${c.employees} employees fits your ${icp.minSize}–${icp.maxSize} range`, points: 20 });

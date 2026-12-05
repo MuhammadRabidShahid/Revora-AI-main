@@ -82,7 +82,7 @@ const DemoApp = () => {
     const c = state.companies.find((x) => x.id === id);
     if (!c || !state.icp) return;
     if (isSuppressed(c.email, state.suppressed)) return toast.error(`${c.email} is on your suppression list. No draft created.`);
-    if (state.drafts.some((d) => d.companyId === id)) return setTab("drafts");
+    if (state.drafts.some((d) => d.companyId === id)) { setDraftFilter("all"); return setTab("drafts"); }
     if (state.usage.drafts >= LIMITS.drafts) return toast.error("Monthly draft limit reached (Starter plan: 100).");
     const d: Draft = { id: crypto.randomUUID?.() ?? String(Date.now()), companyId: id, status: "pending", createdAt: Date.now(), ...draftEmail(c, state.icp) };
     update((s) => ({ ...s, drafts: [d, ...s.drafts], usage: { ...s.usage, drafts: s.usage.drafts + 1 } }));
@@ -99,7 +99,7 @@ const DemoApp = () => {
     if (!x || state.suppressed.includes(x)) return;
     update((s) => ({ ...s, suppressed: [x, ...s.suppressed] }));
     setNewSuppress("");
-    toast.success(`${x} will never be contacted.`);
+    toast.success(`${x} added to the do-not-contact list.`);
   };
 
   const visibleCompanies = state.companies.filter(c => (!shortlistOnly || (state.shortlisted ?? []).includes(c.id)) && c.score >= minimumScore && [c.name, c.industry, c.country, c.contactRole].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
@@ -110,7 +110,7 @@ const DemoApp = () => {
     const profile = state.icp;
     const targets = eligible.slice(0, Math.max(0,LIMITS.drafts-state.usage.drafts));
     if (!targets.length) return toast.error("No eligible prospects or draft allowance.");
-    const drafts: Draft[] = targets.map(c => ({id: crypto.randomUUID(),companyId:c.id,status:"pending",createdAt:Date.now(),...draftEmail(c,profile)}));
+    const drafts: Draft[] = targets.map(c => ({id: crypto.randomUUID?.() ?? `${Date.now()}-${c.id}`,companyId:c.id,status:"pending",createdAt:Date.now(),...draftEmail(c,profile)}));
     update(s => ({...s,drafts:[...drafts,...s.drafts],usage:{...s.usage,drafts:s.usage.drafts+drafts.length}}));
     setDraftFilter("all");setTab("drafts");toast.success(`${drafts.length} drafts created for review.`);
   };
@@ -120,7 +120,7 @@ const DemoApp = () => {
     if(rows.length===1) return toast.error("No eligible approved drafts.");
     downloadText("revora-approved-drafts.csv",toCsv(rows),"text/csv;charset=utf-8");
   };
-  const pending = state.drafts.filter((d) => d.status === "pending").length;
+  const pending = state.drafts.filter(d => d.status === "pending" && !isSuppressed(state.companies.find(c => c.id===d.companyId)?.email ?? "",state.suppressed)).length;
   const byId = useMemo(() => Object.fromEntries(state.companies.map((c) => [c.id, c])), [state.companies]);
 
   return (
@@ -152,11 +152,11 @@ const DemoApp = () => {
 
       <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4">
         {[
-          ["Prospects", state.companies.length],
-          ["Strong matches", state.companies.filter(c => c.score >= 70).length],
-          ["Awaiting review", pending],
-          ["Approved drafts", state.drafts.filter(d => d.status === "approved" && !isSuppressed(byId[d.companyId]?.email ?? "",state.suppressed)).length],
-        ].map(([label, value]) => <div key={label} className="rounded-2xl border bg-card p-4"><p className="text-xs text-muted-foreground">{label}</p><p className="mt-1 text-2xl font-bold">{value}</p></div>)}
+          {label:"Prospects",value:state.companies.length,icon:Search,action:()=>{setMinimumScore(0);setQuery("");setShortlistOnly(false);setTab("prospects")}},
+          {label:"Strong matches",value:state.companies.filter(c=>c.score>=70).length,icon:Target,action:()=>{setMinimumScore(70);setQuery("");setShortlistOnly(false);setTab("prospects")}},
+          {label:"Awaiting review",value:pending,icon:Mail,action:()=>{setDraftFilter("pending");setTab("drafts")}},
+          {label:"Approved drafts",value:state.drafts.filter(d=>d.status==="approved"&&!isSuppressed(byId[d.companyId]?.email??"",state.suppressed)).length,icon:ShieldCheck,action:()=>{setDraftFilter("approved");setTab("drafts")}},
+        ].map(({label,value,icon:Icon,action})=><button type="button" key={label} onClick={action} className="group rounded-2xl border bg-card p-4 text-left shadow-sm transition hover:border-primary/60 hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring md:p-5"><div className="flex items-center justify-between gap-2"><span className="rounded-xl bg-primary/10 p-2 text-primary"><Icon className="h-5 w-5"/></span><ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary"/></div><p className="mt-3 text-xs font-medium text-muted-foreground">{label}</p><p className="mt-1 text-3xl font-bold tabular-nums">{value}</p></button>)}
       </div>
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList className="mb-6 grid h-auto grid-cols-2 gap-1 rounded-xl border bg-muted/50 p-1.5 md:grid-cols-4">
