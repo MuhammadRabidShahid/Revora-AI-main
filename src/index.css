@@ -80,59 +80,51 @@
 
   .dark {
     /* Layered surfaces: background < card < secondary, each a step lighter */
-    --background: 21.82 20.00% 10.78%;
-    --foreground: 38.57 36.84% 92.55%;
+    --background: 20 8% 8%;
+    --foreground: 40 25% 95%;
 
-    --card: 21.18 21.52% 15.49%;
-    --card-foreground: 38.57 36.84% 92.55%;
+    --card: 20 7% 11%;
+    --card-foreground: 40 25% 95%;
 
-    --popover: 21.18 21.52% 15.49%;
-    --popover-foreground: 38.57 36.84% 92.55%;
+    --popover: 20 7% 11%;
+    --popover-foreground: 40 25% 95%;
 
-    --primary: 28.57 43.45% 71.57%;
-    --primary-variant: 27.27 41.18% 63.33%;
-    --primary-foreground: 21.18 21.52% 15.49%;
-    --primary-light: 23.23 26.05% 23.33%;
+    --primary: 160 50% 56%;
+    --primary-variant: 172 50% 48%;
+    --primary-foreground: 20 8% 8%;
+    --primary-light: 160 30% 18%;
 
-    --secondary: 22.86 21.65% 19.02%;
-    --secondary-foreground: 38.57 36.84% 92.55%;
+    --secondary: 20 6% 14%;
+    --secondary-foreground: 40 25% 95%;
 
-    --muted: 22.86 22.11% 18.63%;
-    --muted-foreground: 27.43 23.49% 70.78%;
+    --muted: 20 6% 16%;
+    --muted-foreground: 30 8% 66%;
 
-    --accent: 27.95 55.73% 74.31%;
-    --accent-foreground: 21.18 21.52% 15.49%;
-    --accent-light: 22.00 25.86% 22.75%;
+    --accent: 152 34% 62%;
+    --accent-foreground: 20 8% 8%;
+    --accent-light: 152 18% 18%;
 
-    --destructive: 0 88% 76%;
-    --destructive-foreground: 21.82 20.00% 10.78%;
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 22.76 22.14% 25.69%;
-    --input: 24.00 20.96% 32.75%;
-    --primary-ink: 29.12 52.31% 74.51%;
-    --ring: 28.57 43.45% 71.57%;
+    --border: 20 6% 20%;
+    --input: 20 6% 20%;
+    --primary-ink: 160 55% 66%;
+    --ring: 160 50% 56%;
+    /* Keep newer status and sidebar tokens compatible with the original theme. */
     --success: 152 65% 65%;
-    --success-foreground: 21.82 20.00% 10.78%;
+    --success-foreground: 20 8% 8%;
     --warning: 39 96% 66%;
-    --warning-foreground: 21.82 20.00% 10.78%;
-    --accent-variant: 28.57 43.45% 71.57%;
-    --sidebar-background: 21.82 20.00% 10.78%;
-    --sidebar-foreground: 38.57 36.84% 92.55%;
-    --sidebar-primary: 28.57 43.45% 71.57%;
-    --sidebar-primary-foreground: 21.18 21.52% 15.49%;
-    --sidebar-accent: 22.86 21.65% 19.02%;
-    --sidebar-accent-foreground: 38.57 36.84% 92.55%;
-    --sidebar-border: 22.76 22.14% 25.69%;
-    --sidebar-ring: 28.57 43.45% 71.57%;
-
-    
-    
-    
-    
-    
-    
-    
-    
+    --warning-foreground: 20 8% 8%;
+    --accent-variant: 172 50% 48%;
+    --sidebar-background: 20 8% 8%;
+    --sidebar-foreground: 40 25% 95%;
+    --sidebar-primary: 160 50% 56%;
+    --sidebar-primary-foreground: 20 8% 8%;
+    --sidebar-accent: 20 6% 14%;
+    --sidebar-accent-foreground: 40 25% 95%;
+    --sidebar-border: 20 6% 20%;
+    --sidebar-ring: 160 50% 56%;
   }
 }
 
