@@ -10,7 +10,7 @@ This repository holds the Revora website and a **working product demo**:
 
 The demo uses **fictional sample companies** (`.example` domains) and rule-based scoring/drafts in place of AI. Nothing is sent, and data stays in the visitor's browser. Demo logic lives in [`src/demo/engine.ts`](src/demo/engine.ts).
 
-**🔗 Live site:** https://farru11.github.io/Revora-AI/
+**🔗 Live site:** https://muhammadrabidshahid.github.io/Revora-AI-main/
 
 ## Plans
 

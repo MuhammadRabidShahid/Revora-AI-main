@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Check, Copy, Mail, RotateCcw, Search, ShieldOff, Sparkles, X, Info } from "lucide-react";
+import { Check, Copy, RotateCcw, Search, ShieldOff, Sparkles, X, Info } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -40,6 +40,8 @@ const DemoApp = () => {
   const update = (fn: (s: DemoState) => DemoState) => setState((s) => fn(s));
 
   const runSearch = () => {
+    if (!Number.isInteger(icp.minSize) || !Number.isInteger(icp.maxSize) || icp.minSize < 1 || icp.maxSize < icp.minSize) return toast.error("Enter a valid employee range.");
+    if (state.drafts.length && !window.confirm("A new search replaces your current prospects and drafts. Continue?")) return;
     const left = LIMITS.prospects - state.usage.prospects;
     if (left <= 0) return toast.error("Monthly prospect limit reached (Starter plan: 50).");
     const found = findCompanies(icp, Math.min(12, left)).map((c) => scoreCompany(c, icp)).sort((a, b) => b.score - a.score);
@@ -155,7 +157,7 @@ const DemoApp = () => {
             </div>
             <div className="flex flex-wrap gap-3 md:col-span-2">
               <Button variant="hero" onClick={runSearch}><Search className="mr-2 h-4 w-4" />Find & score prospects</Button>
-              <Button variant="outline" onClick={() => { setState(emptyState); setIcp(defaultIcp); setTab("profile"); }}>
+              <Button variant="outline" onClick={() => { if (!window.confirm("Clear all demo data, drafts and usage?")) return; setState(emptyState); setIcp(defaultIcp); setTab("profile"); }}>
                 <RotateCcw className="mr-2 h-4 w-4" />Reset demo
               </Button>
             </div>
@@ -222,7 +224,7 @@ const DemoApp = () => {
                 const c = byId[d.companyId];
                 if (!c) return null;
                 const blocked = isSuppressed(c.email, state.suppressed);
-                const mailto = `mailto:${c.email}?subject=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(d.body)}`;
+                
                 return (
                   <article key={d.id} className="rounded-3xl border bg-card p-5">
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -232,7 +234,7 @@ const DemoApp = () => {
                     <Input className="mb-2 font-medium" value={d.subject} disabled={d.status !== "pending"} onChange={(e) => setDraft(d.id, { subject: e.target.value })} aria-label="Subject" />
                     <Textarea rows={11} value={d.body} disabled={d.status !== "pending"} onChange={(e) => setDraft(d.id, { body: e.target.value })} aria-label="Email body" />
                     <div className="mt-3 flex flex-wrap gap-2">
-                      {d.status === "pending" && (
+                      {d.status === "pending" && !blocked && (
                         <>
                           <Button size="sm" onClick={() => setDraft(d.id, { status: "approved" })}><Check className="mr-1 h-4 w-4" />Approve</Button>
                           <Button size="sm" variant="outline" onClick={() => setDraft(d.id, { status: "rejected" })}><X className="mr-1 h-4 w-4" />Reject</Button>
@@ -240,10 +242,10 @@ const DemoApp = () => {
                       )}
                       {d.status === "approved" && !blocked && (
                         <>
-                          <Button size="sm" variant="outline" onClick={() => { navigator.clipboard?.writeText(`${d.subject}\n\n${d.body}`); toast.success("Copied."); }}>
+                          <Button size="sm" variant="outline" onClick={async () => { try { await navigator.clipboard.writeText(`${d.subject}\n\n${d.body}`); toast.success("Copied."); } catch { toast.error("Clipboard unavailable. Select and copy the text manually."); } }}>
                             <Copy className="mr-1 h-4 w-4" />Copy
                           </Button>
-                          <Button size="sm" variant="outline" asChild><a href={mailto}><Mail className="mr-1 h-4 w-4" />Open in email app</a></Button>
+
                           <span className="self-center text-xs text-muted-foreground">Sample address. Real sending comes later.</span>
                         </>
                       )}

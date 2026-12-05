@@ -80,11 +80,11 @@ export function findCompanies(icp: ICP, count = 12): Company[] {
   const r = rng(hash(icp.industry + icp.country + icp.signals.join()) || 7);
   const out: Company[] = [];
   const used = new Set<string>();
-  while (out.length < count) {
+  for (let attempts = 0; out.length < Math.min(384, Math.max(0, Math.floor(count))) && attempts < 10000; attempts++) {
     const first = FIRST[Math.floor(r() * FIRST.length)];
     // Most companies match the chosen industry/country; some don't, so scoring has something to explain.
     const industry = r() < 0.8 ? icp.industry : INDUSTRIES[Math.floor(r() * INDUSTRIES.length)];
-    const suffixes = SUFFIX[industry];
+    const suffixes = SUFFIX[industry] ?? SUFFIX.SaaS;
     const name = `${first} ${suffixes[Math.floor(r() * suffixes.length)]}`;
     if (used.has(name)) continue;
     used.add(name);
@@ -193,5 +193,5 @@ export function saveState(s: DemoState) {
 export function isSuppressed(email: string, list: string[]) {
   const e = email.toLowerCase();
   const domain = e.split("@")[1] ?? "";
-  return list.some((x) => x === e || x === domain);
+  return list.some((x) => { const normalized = x.trim().toLowerCase(); return normalized === e || normalized === domain; });
 }
