@@ -127,7 +127,7 @@ const DemoApp = () => {
     <main className="container max-w-7xl py-8 md:py-12">
       <SEO title="Revora demo: try the workflow" description="Try Revora's prospecting workflow with sample data: ideal customer profile, lead scoring with reasons, drafts with human approval and a suppression list." />
 
-      <div className="mb-6 flex items-start gap-3 rounded-2xl border border-amber-500/40 bg-amber-50 p-4 text-sm text-amber-950 dark:bg-amber-950/30 dark:text-amber-100">
+      <div className="mb-6 flex items-start gap-3 rounded-2xl border border-primary/25 bg-primary/5 p-4 text-sm text-foreground">
         <Info className="mt-0.5 h-4 w-4 shrink-0" />
         <p>
           <strong>Working demo with sample data.</strong> Sample companies use fictional <code>.example</code> addresses. You can also import your own leads. Imported facts are not independently verified. Scoring and drafts are rule-based; nothing is sent. Data stays in this browser.{" "}
@@ -152,11 +152,11 @@ const DemoApp = () => {
 
       <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4">
         {[
-          {label:"Prospects",value:state.companies.length,icon:Search,action:()=>{setMinimumScore(0);setQuery("");setShortlistOnly(false);setTab("prospects")}},
-          {label:"Strong matches",value:state.companies.filter(c=>c.score>=70).length,icon:Target,action:()=>{setMinimumScore(70);setQuery("");setShortlistOnly(false);setTab("prospects")}},
-          {label:"Awaiting review",value:pending,icon:Mail,action:()=>{setDraftFilter("pending");setTab("drafts")}},
-          {label:"Approved drafts",value:state.drafts.filter(d=>d.status==="approved"&&!isSuppressed(byId[d.companyId]?.email??"",state.suppressed)).length,icon:ShieldCheck,action:()=>{setDraftFilter("approved");setTab("drafts")}},
-        ].map(({label,value,icon:Icon,action})=><button type="button" key={label} onClick={action} className="group rounded-2xl border bg-card p-4 text-left shadow-sm transition hover:border-primary/60 hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring md:p-5"><div className="flex items-center justify-between gap-2"><span className="rounded-xl bg-primary/10 p-2 text-primary"><Icon className="h-5 w-5"/></span><ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary"/></div><p className="mt-3 text-xs font-medium text-muted-foreground">{label}</p><p className="mt-1 text-3xl font-bold tabular-nums">{value}</p></button>)}
+          {label:"Prospects",value:state.companies.length,icon:Search,tone:"bg-primary/10 text-primary",action:()=>{setMinimumScore(0);setQuery("");setShortlistOnly(false);setTab("prospects")}},
+          {label:"Strong matches",value:state.companies.filter(c=>c.score>=70).length,icon:Target,tone:"bg-success/10 text-success",action:()=>{setMinimumScore(70);setQuery("");setShortlistOnly(false);setTab("prospects")}},
+          {label:"Awaiting review",value:pending,icon:Mail,tone:"bg-warning/10 text-warning",action:()=>{setDraftFilter("pending");setTab("drafts")}},
+          {label:"Approved drafts",value:state.drafts.filter(d=>d.status==="approved"&&!isSuppressed(byId[d.companyId]?.email??"",state.suppressed)).length,icon:ShieldCheck,tone:"bg-accent/10 text-accent",action:()=>{setDraftFilter("approved");setTab("drafts")}},
+        ].map(({label,value,icon:Icon,tone,action})=><button type="button" key={label} onClick={action} className="group rounded-2xl border bg-card p-4 text-left shadow-sm transition hover:border-primary/60 hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring md:p-5"><div className="flex items-center justify-between gap-2"><span className={`rounded-xl p-2 ${tone}`}><Icon className="h-5 w-5"/></span><ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary"/></div><p className="mt-3 text-xs font-medium text-muted-foreground">{label}</p><p className="mt-1 text-3xl font-bold tabular-nums">{value}</p></button>)}
       </div>
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList className="mb-6 grid h-auto grid-cols-2 gap-1 rounded-xl border bg-muted/50 p-1.5 md:grid-cols-4">
@@ -247,7 +247,7 @@ const DemoApp = () => {
                         <p className="mt-1 text-xs">{c.contactName}, {c.contactRole}</p>
                       </div>
                       <div className="text-right">
-                        <div className={`text-2xl font-bold ${l.tone === "good" ? "text-primary" : l.tone === "ok" ? "text-amber-600" : "text-muted-foreground"}`}>{c.score}</div>
+                        <div className={`text-2xl font-bold ${l.tone === "good" ? "text-success" : l.tone === "ok" ? "text-warning" : "text-muted-foreground"}`}>{c.score}</div>
                         <div className="text-[11px] text-muted-foreground">{l.label}</div>
                       </div>
                     </div>
@@ -261,7 +261,7 @@ const DemoApp = () => {
                       ))}
                     </ul>
                     <div className="mt-4 flex flex-wrap gap-2">
-                      <Button size="sm" variant="outline" aria-pressed={(state.shortlisted??[]).includes(c.id)} onClick={()=>toggleShortlist(c.id)}><Star className={`mr-1 h-4 w-4 ${(state.shortlisted??[]).includes(c.id)?"fill-current text-amber-500":""}`}/>{(state.shortlisted??[]).includes(c.id)?"Shortlisted":"Shortlist"}</Button>
+                      <Button size="sm" variant="outline" aria-pressed={(state.shortlisted??[]).includes(c.id)} onClick={()=>toggleShortlist(c.id)}><Star className={`mr-1 h-4 w-4 ${(state.shortlisted??[]).includes(c.id)?"fill-current text-warning":""}`}/>{(state.shortlisted??[]).includes(c.id)?"Shortlisted":"Shortlist"}</Button>
                       {blocked ? (
                         <Badge variant="secondary"><ShieldOff className="mr-1 h-3 w-3" />On do-not-contact list</Badge>
                       ) : (
@@ -365,6 +365,6 @@ const Empty = ({ text, action }: { text: string; action: () => void }) => (
 );
 
 const StatusBadge = ({ s }: { s: Draft["status"] }) =>
-  s === "approved" ? <Badge className="bg-primary">Approved</Badge> : s === "rejected" ? <Badge variant="secondary">Rejected</Badge> : <Badge variant="outline">Needs your review</Badge>;
+  s === "approved" ? <Badge className="border-success/20 bg-success/10 text-success hover:bg-success/15">Approved</Badge> : s === "rejected" ? <Badge variant="secondary">Rejected</Badge> : <Badge variant="outline">Needs your review</Badge>;
 
 export default DemoApp;
