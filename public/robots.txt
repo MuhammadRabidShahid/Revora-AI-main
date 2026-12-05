@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://muhammadrabidshahid.github.io/Revora-AI-main/sitemap.xml
