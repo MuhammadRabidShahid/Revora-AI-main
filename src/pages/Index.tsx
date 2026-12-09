@@ -14,18 +14,18 @@ import { faqs, plans } from "@/data/plans";
 
 const steps = [
   { n: "1", title: "Describe your ideal customer", text: "Tell Revora who you want to reach: industry, location, company size and the problem you solve." },
-  { n: "2", title: "Revora finds and researches", text: "It searches authorised data sources and writes a short, sourced summary of what each company does." },
+  { n: "2", title: "Add prospects to your workspace", text: "Load fictional examples or import your own CSV of prospects and company details." },
   { n: "3", title: "Review scored prospects", text: "Every lead gets a fit score with the reasons behind it, so you can decide quickly who deserves your time." },
   { n: "4", title: "Review and export", text: "Edit, approve and export a draft. Inbox sending, reply tracking and follow-ups are planned." },
 ];
 
 const features = [
-  { icon: FileSearch, title: "Company research with sources", text: "Inspect sample company summaries or bring your own sourced details. Automated website research is planned." },
-  { icon: Gauge, title: "Explainable lead scoring", text: "See exactly why a prospect scored 87 and not 62: industry, size, location, evidence of need and data quality." },
-  { icon: Mail, title: "Personalised drafts", text: "Rule-based drafts use the prospect details you supply; AI writing is planned." },
-  { icon: Workflow, title: "Follow-up sequences", text: "Plan follow-ups once and let Revora prepare them on schedule, for you to approve." },
-  { icon: Target, title: "Simple built-in CRM", text: "Track every prospect from new to won in one pipeline, with notes, reminders and activity history." },
-  { icon: LineChart, title: "Honest analytics", text: "Measured results are labelled separately from estimates, so you always know what is real." },
+  { icon: FileSearch, title: "Prospect workspace", text: "Import a CSV or explore sample companies, then search, filter and build a shortlist.", status: "Try in demo", to: "/app" },
+  { icon: Gauge, title: "Explainable fit scoring", text: "Set your ideal customer profile and see why each prospect matches your criteria.", status: "Try in demo", to: "/app" },
+  { icon: Mail, title: "Outreach drafts", text: "Create, edit, approve and export personalised drafts using the details you provide.", status: "Try in demo", to: "/app" },
+  { icon: Target, title: "Lead pipeline", text: "Keep track of prospect status and focus on the people you want to contact first.", status: "Try in demo", to: "/app" },
+  { icon: Workflow, title: "Follow-up sequences", text: "Plan future follow-ups and reminders as part of your outreach workflow.", status: "Planned", to: "/roadmap" },
+  { icon: LineChart, title: "Live research & analytics", text: "Automated discovery and campaign reporting are part of our product roadmap.", status: "Planned", to: "/roadmap" },
 ];
 
 const before = [
@@ -111,38 +111,28 @@ const Index = () => (
     {/* Hero */}
     <section className="relative overflow-hidden bg-hero">
       <div className="blob -left-24 top-0 h-[26rem] w-[26rem] bg-[#E6D8C8] dark:bg-[#2F7F68]/20" aria-hidden="true" />
-      <div className="blob -right-24 top-40 h-[28rem] w-[28rem] bg-[#F0DEC9] dark:bg-[#8FB8C8]/10" style={{ animationDelay: "-3s" }} aria-hidden="true" />
-      <div className="container relative pb-16 pt-16 text-center md:pb-24 md:pt-24">
-        <span className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-sm font-medium text-primary">
-          <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" /> Interactive MVP · No signup required
-        </span>
-
-        <h1 className="animate-fade-up delay-100 mx-auto mt-6 max-w-4xl text-4xl sm:text-6xl lg:text-7xl">
-          Find better prospects.
-          <br />
-          Write outreach that sounds <span className="font-hand text-[1.15em] text-primary">human.</span>
-        </h1>
-
-        <p className="animate-fade-up delay-200 mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          Revora helps you qualify prospects, review company details and prepare personalised outreach. Try sample data or import your own leads.
-          You review and approve every message.
-        </p>
-
-        <div className="animate-fade-up delay-300 mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Button asChild variant="hero" className="h-12 px-8 text-base">
-            <Link to="/app">
-              Launch workspace <ArrowRight className="ml-1 h-4 w-4" />
-            </Link>
-          </Button>
-          <Button asChild variant="outline" className="h-12 px-8 text-base">
-            <Link to="/early-access">Request early access</Link>
-          </Button>
+      <div className="blob -right-24 top-40 h-[28rem] w-[28rem] bg-[#F0DEC9] dark:bg-[#8FB8C8]/10" aria-hidden="true" />
+      <div className="container relative grid items-center gap-14 pb-20 pt-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12 lg:pb-28 lg:pt-32">
+        <div className="animate-fade-up">
+          <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-card/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+            <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" /> Prospecting, made personal
+          </span>
+          <h1 className="mt-7 max-w-2xl text-5xl leading-[1.08] sm:text-6xl lg:text-7xl">
+            Better leads. <span className="font-hand text-primary">Real conversations.</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            Bring your prospects into one workspace, discover who fits your business, and prepare outreach that feels personal.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Button asChild variant="hero" className="h-12 px-7 text-base"><Link to="/app">Explore the demo <ArrowRight className="ml-2 h-4 w-4" /></Link></Button>
+            <Button asChild variant="outline" className="h-12 px-7 text-base"><a href="#features">Explore features</a></Button>
+          </div>
+          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted-foreground">
+            <span className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /> No signup for demo</span>
+            <span className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /> You approve every draft</span>
+          </div>
         </div>
-        <p className="mt-4 text-sm text-muted-foreground">No setup required for the demo. Planned subscriptions start at $15/month.</p>
-
-        <div className="mt-14 md:mt-20">
-          <ProductPreview />
-        </div>
+        <div className="relative"><ProductPreview /></div>
       </div>
     </section>
 
@@ -180,29 +170,28 @@ const Index = () => (
       </div>
     </section>
 
-    {/* Features */}
+    {/* Capabilities */}
     <section id="features" className="py-20 md:py-28">
       <div className="container">
-      <div className="container">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-base font-medium text-primary">Features</p>
-          <h2 className="mt-3 text-3xl md:text-4xl">Everything you need to prospect, in one place</h2>
-          <p className="mt-4 text-muted-foreground">
-            Built first for small digital marketing agencies, with a flexible foundation for other industries.
-          </p>
+        <div className="max-w-2xl">
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">The Revora toolkit</p>
+          <h2 className="mt-4 text-3xl md:text-5xl">Everything you need to move from prospect to conversation.</h2>
+          <p className="mt-5 leading-relaxed text-muted-foreground">A simple workspace for finding your focus, understanding your prospects and preparing thoughtful outreach.</p>
         </div>
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="hover-lift rounded-2xl border border-border bg-card p-6">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <Icon className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <h3 className="mt-5 text-lg">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
-            </div>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map(({ icon: Icon, title, text, status, to }) => (
+            <article key={title} className="hover-lift flex min-h-[250px] flex-col rounded-3xl border border-border bg-card p-7 shadow-sm">
+              <div className="flex items-start justify-between gap-3">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary"><Icon className="h-5 w-5" aria-hidden="true" /></span>
+                <span className="rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground">{status}</span>
+              </div>
+              <h3 className="mt-6 text-xl">{title}</h3>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
+              <Link to={to} className="mt-6 inline-flex items-center gap-2 self-start text-sm font-semibold text-primary hover:underline">{status === "Planned" ? "View roadmap" : "Open workspace"}<ArrowRight className="h-4 w-4" /></Link>
+            </article>
           ))}
         </div>
-      </div>
+        <p className="mt-6 text-sm text-muted-foreground">The demo uses sample or imported data and rule-based scoring and drafts. Live discovery and AI are planned.</p>
       </div>
     </section>
 
