@@ -14,6 +14,7 @@ import {
   COUNTRIES, INDUSTRIES, SIGNALS, type DemoState, type Draft, type ICP, emptyState,
   draftEmail, findCompanies, isSuppressed, loadState, saveState, scoreCompany, scoreLabel,
 } from "@/demo/engine";
+import { FollowUpPlanner } from "@/components/revora/FollowUpPlanner";
 import { CSV_TEMPLATE, importCompanies, toCsv, downloadText } from "@/demo/csv";
 
 // Demo uses Starter plan limits so people can see how usage limits will work.
@@ -159,10 +160,11 @@ const DemoApp = () => {
         ].map(({label,value,icon:Icon,tone,action})=><button type="button" key={label} onClick={action} className="group rounded-2xl border bg-card p-4 text-left shadow-sm transition hover:border-primary/60 hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring md:p-5"><div className="flex items-center justify-between gap-2"><span className={`rounded-xl p-2 ${tone}`}><Icon className="h-5 w-5"/></span><ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary"/></div><p className="mt-3 text-xs font-medium text-muted-foreground">{label}</p><p className="mt-1 text-3xl font-bold tabular-nums">{value}</p></button>)}
       </div>
       <Tabs value={tab} onValueChange={setTab}>
-        <TabsList className="mb-6 grid h-auto grid-cols-2 gap-1 rounded-xl border bg-muted/50 p-1.5 md:grid-cols-4">
+        <TabsList className="mb-6 grid h-auto grid-cols-2 gap-1 rounded-xl border bg-muted/50 p-1.5 md:grid-cols-5">
           <TabsTrigger value="profile"><Target className="mr-2 h-4 w-4"/> Ideal customer</TabsTrigger>
           <TabsTrigger value="prospects"><Search className="mr-2 h-4 w-4"/> Prospects {state.companies.length ? `(${state.companies.length})` : ""}</TabsTrigger>
           <TabsTrigger value="drafts"><Mail className="mr-2 h-4 w-4"/> Drafts {pending ? `(${pending} to review)` : ""}</TabsTrigger>
+          <TabsTrigger value="followups"><LayoutDashboard className="mr-2 h-4 w-4"/> Follow-ups</TabsTrigger>
           <TabsTrigger value="suppression"><ShieldCheck className="mr-2 h-4 w-4"/> Do-not-contact ({state.suppressed.length})</TabsTrigger>
         </TabsList>
 
@@ -215,7 +217,7 @@ const DemoApp = () => {
             <div className="flex flex-wrap gap-3 md:col-span-2">
               <Button variant="hero" onClick={() => runSearch()}><Search className="mr-2 h-4 w-4" />Find sample prospects</Button>
               <Button variant="outline" onClick={() => {if(!validProfile()) return toast.error("Enter a valid employee range."); update(s=>({...s,icp,companies:s.companies.map(c=>scoreCompany(c,icp)).sort((a,b)=>b.score-a.score)}));toast.success("Profile saved and scores updated. Existing drafts are unchanged.");}}>Save & rescore</Button>
-              <Button variant="outline" onClick={() => { if (!window.confirm("Clear all demo data, drafts and usage?")) return; setState(emptyState); setIcp(defaultIcp); setCsvText(""); setImportMessage(""); setQuery(""); setMinimumScore(0); setShortlistOnly(false); setDraftFilter("all"); setTab("profile"); }}>
+              <Button variant="outline" onClick={() => { if (!window.confirm("Clear all demo data, drafts and usage?")) return; localStorage.removeItem("revora-follow-up-tasks-v1"); setState(emptyState); setIcp(defaultIcp); setCsvText(""); setImportMessage(""); setQuery(""); setMinimumScore(0); setShortlistOnly(false); setDraftFilter("all"); setTab("profile"); }}>
                 <RotateCcw className="mr-2 h-4 w-4" />Reset demo
               </Button>
             </div>
@@ -328,6 +330,8 @@ const DemoApp = () => {
             </div>
           )}
         </TabsContent>
+
+        <TabsContent value="followups"><FollowUpPlanner companies={state.companies} /></TabsContent>
 
         {/* 4. Suppression */}
         <TabsContent value="suppression">
